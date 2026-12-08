@@ -4,3 +4,5 @@
 src/docs/
 src/.quarto/
 __pycache__/
+/src/output/
+/src/.para/

@@ -28,3 +28,17 @@ linkcheck = { cmd = 'lychee --no-ignore --accept "100..=299, 429" --remap "https
 check = { cmd = "python bin/opportunities.py --check", description = "Validate every opportunity's front matter against src/schema.yml, without rendering" }
 add-field = { cmd = "python bin/add-field.py", description = "Add a new front-matter field to every opportunity: add-field <name> [default]" }
 new = { cmd = "python bin/new.py", description = "Start a new opportunity from the schema: new <file-stem>" }
+
+# para.site's build of the site (its port from Quarto), in src/: `pixi run -e para para-build`
+[feature.para.dependencies]
+# the pandoc Quarto 1.11.9 runs, so that the two builds compare
+pandoc = "==3.10"
+
+[feature.para.pypi-dependencies]
+pandoc-para = { version = "==0.4.0", extras = ["search"] }
+
+[feature.para.tasks]
+para-build = { cmd = "parasite -o output", cwd = "src", description = "Render the site in src/ with para.site to src/output/" }
+
+[environments]
+para = ["para"]

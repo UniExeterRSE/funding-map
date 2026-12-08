@@ -1,0 +1,118 @@
+# para.site's configuration of this site (its port from Quarto, whose _quarto.yml and
+# _quarto-site.yml still build it the same): para.site's defaults.toml documents every key.
+# Built in src/ (pixi run -e para para-build).
+
+[site]
+title = "RSE Funding Map"
+description = "Funding open to UK research software engineers and digital research technical professionals"
+url = "https://uniexeterrse.github.io/funding-map/"
+lang = "en-US"
+theme = "quarto"
+# bin/opportunities.py is a hook ([hooks]); filters/opportunity.lua the site's own filter
+local-code = true
+output = "output"
+
+[listing]
+enabled = false
+
+[feeds]
+rss = false
+atom = false
+
+# Quarto's sitemap.xml and robots.txt come from the theme (its site-url)
+[sitemap]
+enabled = false
+
+[check]
+links = false
+
+[graph]
+enabled = false
+
+# what Quarto renders (project.render: *.md, opportunities/*.md)
+[[sources]]
+dir = "."
+ext = [".md"]
+format = ["html"]
+exclude = ["_*", "**/_*", "**/_*/**", "docs/**", "output/**"]
+
+# an opportunity's front matter as a table (opportunities/_metadata.yml names it)
+[filters."../filters/opportunity.lua"]
+lua = "./filters/opportunity.lua"
+
+[files]
+# the site's Bootstrap themes, compiled by Quarto from shared.scss and custom.scss
+"_para/site_libs" = "site_libs"
+
+# what pages link to is copied (Quarto copies the files a page links to)
+[media.folders]
+"" = ""
+
+# loaded by index.md from a script tag (project.resources)
+[resources]
+globs = ["filter.js"]
+
+[navigation]
+navbar.left = [
+    { href = "index.md", text = "Find funding" },
+    { href = "contributing.md", text = "Add one" },
+]
+navbar.right = [
+    { icon = "github", href = "https://github.com/UniExeterRSE/funding-map", aria-label = "GitHub" },
+]
+
+[theme.vars]
+bootstrap-css = "site_libs/bootstrap/bootstrap-82242471e7608a3425371ddbc5fc573e.min.css"
+bootstrap-dark-css = "site_libs/bootstrap/bootstrap-dark-67dd4c82f35ba9d58c2b652e1a80e494.min.css"
+body-class = "nav-fixed quarto-light"
+search-sidebar = false
+search-navbar = true
+# no table of contents (format: html: toc: false): a filterable list and short records
+toc = false
+# site-url as written, without a slash
+site-url = "https://uniexeterrse.github.io/funding-map"
+repo-url = "https://github.com/UniExeterRSE/funding-map"
+repo-subdir = "src"
+repo-actions = "edit issue"
+search-options = """{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}"""
+
+[profiles.html]
+# e-mail addresses written by a script, as the shared _quarto.yml has them
+options = ["--mathjax=https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js", "--wrap=none", "--email-obfuscation=javascript"]
+# the fonts and MathJax's, as the shared _quarto.yml has them
+header-includes = """<link rel="preconnect" href="https://font.kolen.dev" />
+<link rel="preconnect" href="https://font.kolen.dev" crossorigin="" />
+<link rel="stylesheet" href="https://font.kolen.dev/assets/faces.css" />
+<script>window.MathJax = { output: { font: "mathjax-schola" } };</script>"""
+include-after-body = ["_mobile-toc.html"]
+
+[hooks]
+# opportunities.json, which index.md's filter reads, from every opportunity's front
+# matter, validated against schema.yml (a failed validation fails the build)
+post-render = [["env", "QUARTO_PROJECT_OUTPUT_DIR={output}", "python", "../bin/opportunities.py"]]
