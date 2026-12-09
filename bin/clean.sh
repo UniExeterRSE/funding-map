@@ -4,5 +4,5 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 src="$repo/src"
 
-# Quarto outputs and cache
-rm -rf "$src/docs" "$src/.quarto"
+# the built site and para.site's record store
+rm -rf "$src/output" "$src/.para"

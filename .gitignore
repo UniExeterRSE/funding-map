@@ -1,8 +1,7 @@
 # pixi environments
 .pixi/*
 !.pixi/config.toml
-src/docs/
-src/.quarto/
 __pycache__/
+# para.site: the built site and its record store
 /src/output/
 /src/.para/

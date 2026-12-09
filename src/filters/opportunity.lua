@@ -76,7 +76,7 @@ local function closed_note(meta, by_date, closes_after)
     and ("Next round: " .. next_round .. ". Terms can change between rounds, so check the link.")
     or "No next round has been announced. Check the link, or the funder's mailing list, for news."
   local attrs = closes_after and (' hidden data-closes-after="' .. closes_after .. '"') or ""
-  -- A Bootstrap alert, not a Quarto callout: Quarto has already turned callouts into HTML by the time this runs.
+  -- A Bootstrap alert, not a callout: the theme has already turned callouts into HTML by the time this runs.
   return pandoc.RawBlock("html", '<div class="alert alert-info" role="note"' .. attrs .. "><strong>"
     .. (by_date and "Deadline passed." or "Closed.") .. "</strong> " .. escape(text) .. "</div>")
 end
