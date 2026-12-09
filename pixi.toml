@@ -14,7 +14,7 @@ pyyaml = "*"
 lychee = "*"
 
 [pypi-dependencies]
-pandoc-para = { version = "==0.4.0", extras = ["search"] }
+pandoc-para = { version = "==0.4.1", extras = ["search"] }
 
 [tasks]
 build = { cmd = "parasite", cwd = "src", description = "Build the site with para.site into src/output/ (only what changed; --full for everything)" }
