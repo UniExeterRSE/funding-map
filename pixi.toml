@@ -6,39 +6,30 @@ channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64", "osx-64"]
 
 [dependencies]
-quarto = ">=1.11.9,<2"
+# the pandoc para.site's build is checked with (Quarto 1.11.9's, the site's port from it)
+pandoc = "==3.10"
 # bin/opportunities.py: validates the front matter against src/schema.yml and writes opportunities.json.
 python = ">=3.12"
 pyyaml = "*"
 lychee = "*"
 
+[pypi-dependencies]
+pandoc-para = { version = "==0.4.0", extras = ["search"] }
+
 [tasks]
-build = { cmd = "quarto render", cwd = "src", description = "Render the site into src/docs" }
-preview = { cmd = "bash -c 'exec quarto preview src ${QUARTO_ARGS---no-serve --no-browser --no-navigate}'", description = "Re-render what you save into the output directory; QUARTO_ARGS (default: --no-serve --no-browser --no-navigate) replaces the flags, empty for quarto's own server" }
-# Re-render a changed document with `quarto render src/<file>.md`.
-clean = { cmd = "bash bin/clean.sh", description = "Remove all generated files (Quarto output and cache)" }
+build = { cmd = "parasite", cwd = "src", description = "Build the site with para.site into src/output/ (only what changed; --full for everything)" }
+preview = { cmd = "parasite --watch '**/*.md'", cwd = "src", description = "Rebuild what you save into src/output/, serving nothing (for when it is already served)" }
+serve = { cmd = "parasite --serve --watch '**/*.md'", cwd = "src", description = "Rebuild what you save and serve src/output/ on localhost:5500, reloading the page" }
+clean = { cmd = "bash bin/clean.sh", description = "Remove all generated files (the built site and para.site's record store)" }
 
 # Internal links only, and entirely offline. --remap rewrites absolute self-links onto the rendered tree. There is
 # deliberately no --root-dir: the site lives under /funding-map/, so a root-relative link (/foo.html) would break
 # there, and lychee reporting it as an error is what we want. Blocking in CI.
-linkcheck-internal = { cmd = 'lychee --offline --no-ignore --remap "https://uniexeterrse\.github\.io/funding-map file://$PIXI_PROJECT_ROOT/src/docs" src/docs', description = "Check internal links in the rendered site, offline. Blocking in CI." }
+linkcheck-internal = { cmd = 'lychee --offline --no-ignore --remap "https://uniexeterrse\.github\.io/funding-map file://$PIXI_PROJECT_ROOT/src/output" src/output', description = "Check internal links in the rendered site, offline. Blocking in CI." }
 # Reaches third-party hosts, so it is flaky by nature (bot walls, 429s) and gates nothing; but funders move their
 # pages, so CI runs it weekly to catch an opportunity whose link has rotted.
-linkcheck = { cmd = 'lychee --no-ignore --accept "100..=299, 429" --remap "https://uniexeterrse\.github\.io/funding-map file://$PIXI_PROJECT_ROOT/src/docs" --exclude-loopback --max-redirects 10 -v src/docs', description = "Check all links in the rendered site via lychee, including external." }
+linkcheck = { cmd = 'lychee --no-ignore --accept "100..=299, 429" --remap "https://uniexeterrse\.github\.io/funding-map file://$PIXI_PROJECT_ROOT/src/output" --exclude-loopback --max-redirects 10 -v src/output', description = "Check all links in the rendered site via lychee, including external." }
 check = { cmd = "python bin/opportunities.py --check", description = "Validate every opportunity's front matter against src/schema.yml, without rendering" }
 add-field = { cmd = "python bin/add-field.py", description = "Add a new front-matter field to every opportunity: add-field <name> [default]" }
 new = { cmd = "python bin/new.py", description = "Start a new opportunity from the schema: new <file-stem>" }
 
-# para.site's build of the site (its port from Quarto), in src/: `pixi run -e para para-build`
-[feature.para.dependencies]
-# the pandoc Quarto 1.11.9 runs, so that the two builds compare
-pandoc = "==3.10"
-
-[feature.para.pypi-dependencies]
-pandoc-para = { version = "==0.4.0", extras = ["search"] }
-
-[feature.para.tasks]
-para-build = { cmd = "parasite -o output", cwd = "src", description = "Render the site in src/ with para.site to src/output/" }
-
-[environments]
-para = ["para"]

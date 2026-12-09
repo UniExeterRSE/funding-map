@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Validate every opportunity's front matter against src/schema.yml and write the filter's data.
 
-Run by Quarto after a render (project.post-render), it writes opportunities.json into the output directory, holding
-the schema's fields and one item per opportunity; any invalid opportunity fails the render. With --check it only
+Run after a build (a post-render hook in src/parasite.toml), it writes opportunities.json into the output directory,
+holding the schema's fields and one item per opportunity; any invalid opportunity fails the build. With --check it only
 validates, which is what CI and contributors run.
 
 An opportunity whose deadline is a date has no status of its own: it is open until the end of that day and closed
@@ -106,7 +106,7 @@ def main() -> int:
     if "--check" in sys.argv:
         print(f"{len(items)} opportunities valid")
         return 0
-    out = Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", SRC / "docs"))
+    out = Path(os.environ.get("PARASITE_OUTPUT_DIR", SRC / "output"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "opportunities.json").write_text(json.dumps({"fields": fields, "items": items}, ensure_ascii=False))
     return 0
