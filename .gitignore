@@ -2,6 +2,5 @@
 .pixi/*
 !.pixi/config.toml
 __pycache__/
-# para.site: the built site and its record store
+# the built site
 /src/output/
-/src/.para/

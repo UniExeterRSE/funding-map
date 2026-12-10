@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate every opportunity's front matter against src/schema.yml and write the filter's data.
 
-Run after a build (a post-render hook in src/parasite.toml), it writes opportunities.json into the output directory,
+Run after a build (`pixi run build` runs it after para), it writes opportunities.json into the output directory,
 holding the schema's fields and one item per opportunity; any invalid opportunity fails the build. With --check it only
 validates, which is what CI and contributors run.
 

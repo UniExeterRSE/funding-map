@@ -1,117 +1,53 @@
-# para.site's configuration of this site (ported from Quarto 1.11.9 in December 2026, to the same pages): para.site's defaults.toml documents every key.
-# Built in src/ (pixi run build).
-
+# The site's config for para (https://github.com/ickc/parasite-rs), on its para
+# theme. Built with Quarto, then the Python para.site, until December 2026.
+# Built in src/ by `pixi run build`, which then runs bin/opportunities.py: it
+# checks every opportunity's front matter against schema.yml and writes
+# opportunities.json, which index.md's filter reads.
 [site]
 title = "RSE Funding Map"
 description = "Funding open to UK research software engineers and digital research technical professionals"
 url = "https://uniexeterrse.github.io/funding-map/"
 lang = "en-US"
-theme = "quarto"
-# bin/opportunities.py is a hook ([hooks]); filters/opportunity.lua the site's own filter
-local-code = true
-output = "output"
+theme = "para"
+sitemap = true
+# no table of contents: a filterable list and short records
+toc = false
 
-[listing]
-enabled = false
+[site.repo]
+url = "https://github.com/UniExeterRSE/funding-map"
+subdir = "src"
+actions = ["edit", "issue"]
 
-[feeds]
-rss = false
-atom = false
-
-# Quarto's sitemap.xml and robots.txt come from the theme (its site-url)
-[sitemap]
-enabled = false
-
-[check]
-links = false
-
-[graph]
-enabled = false
-
-# what Quarto renders (project.render: *.md, opportunities/*.md)
-[[sources]]
-dir = "."
-ext = [".md"]
-format = ["html"]
-exclude = ["_*", "**/_*", "**/_*/**", "docs/**", "output/**"]
+# every page: *.md, opportunities/*.md
+[[collections]]
+dir = ""
 
 # an opportunity's front matter as a table (opportunities/_metadata.yml names it)
-[filters."../filters/opportunity.lua"]
-lua = "./filters/opportunity.lua"
-
-[files]
-# the site's Bootstrap themes, compiled by Quarto 1.11.9 from shared.scss and custom.scss
-"_para/site_libs" = "site_libs"
-
-# what pages link to is copied (Quarto copies the files a page links to)
-[media.folders]
-"" = ""
-
-# loaded by index.md from a script tag (project.resources)
-[resources]
-globs = ["filter.js"]
-
-[navigation]
-navbar.left = [
-    { href = "index.md", text = "Find funding" },
-    { href = "contributing.md", text = "Add one" },
-]
-navbar.right = [
-    { icon = "github", href = "https://github.com/UniExeterRSE/funding-map", aria-label = "GitHub" },
-]
-
-[theme.vars]
-bootstrap-css = "site_libs/bootstrap/bootstrap-82242471e7608a3425371ddbc5fc573e.min.css"
-bootstrap-dark-css = "site_libs/bootstrap/bootstrap-dark-67dd4c82f35ba9d58c2b652e1a80e494.min.css"
-body-class = "nav-fixed quarto-light"
-search-sidebar = false
-search-navbar = true
-# no table of contents (format: html: toc: false): a filterable list and short records
-toc = false
-# site-url as written, without a slash
-site-url = "https://uniexeterrse.github.io/funding-map"
-repo-url = "https://github.com/UniExeterRSE/funding-map"
-repo-subdir = "src"
-repo-actions = "edit issue"
-search-options = """{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}"""
+[filters]
+"../filters/opportunity.lua" = { lua = "filters/opportunity.lua" }
 
 [profiles.html]
-# e-mail addresses written by a script, as the Quarto build had them
-options = ["--mathjax=https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js", "--wrap=none", "--email-obfuscation=javascript"]
-# the fonts and MathJax's, as the Quarto build had them
-header-includes = """<link rel="preconnect" href="https://font.kolen.dev" />
-<link rel="preconnect" href="https://font.kolen.dev" crossorigin="" />
-<link rel="stylesheet" href="https://font.kolen.dev/assets/faces.css" />
-<script>window.MathJax = { output: { font: "mathjax-schola" } };</script>"""
-include-after-body = ["_mobile-toc.html"]
+email-obfuscation = "javascript"
+file = "{stem}.html"
+# the facts table's and the filter's styles
+css = ["site.css"]
 
-[hooks]
-# opportunities.json, which index.md's filter reads, from every opportunity's front
-# matter, validated against schema.yml (a failed validation fails the build)
-post-render = [["python", "../bin/opportunities.py"]]
+[files]
+"site.css" = "site.css"
+# loaded by index.md from a script tag
+"filter.js" = "filter.js"
+
+[media]
+"" = ""
+
+[[nav]]
+href = "index.md"
+text = "Find funding"
+[[nav]]
+href = "contributing.md"
+text = "Add one"
+[[nav]]
+href = "https://github.com/UniExeterRSE/funding-map"
+text = "GitHub"
+
+[search]

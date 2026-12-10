@@ -20,5 +20,7 @@ jobs:
         with:
           pixi-version: v0.83.0
           cache: true
+      - run: pixi run para-install
+      - run: ~/.local/opt/para/bin/para trust src
       - run: pixi run build
       - run: pixi run linkcheck

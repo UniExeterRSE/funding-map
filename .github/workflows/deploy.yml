@@ -26,9 +26,21 @@ jobs:
         with:
           pixi-version: v0.83.0
           cache: true
+      # para's build cache (keyed on the site's path), kept between runs
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/para
+          key: para-${{ runner.os }}-${{ github.sha }}
+          restore-keys: para-${{ runner.os }}-
+      # para (https://github.com/ickc/parasite-rs) into ~/.local/opt/para, where the pixi tasks call it
+      - name: Install para
+        run: pixi run para-install
+      # The site runs its own Lua filter (src/filters/opportunity.lua), which para runs only in a trusted site.
+      - name: Trust the site
+        run: ~/.local/opt/para/bin/para trust src
       - name: Validate opportunities
         run: pixi run check
-      # Also runs bin/opportunities.py after the build, which writes opportunities.json.
+      # para, then bin/opportunities.py, which writes opportunities.json.
       - name: Build
         run: pixi run build
       # Offline and takes milliseconds, so a third party cannot turn it red; external links are checked by
