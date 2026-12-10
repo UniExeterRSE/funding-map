@@ -29,6 +29,7 @@ linkcheck-internal = { cmd = 'lychee --offline --no-ignore --remap "https://unie
 # Reaches third-party hosts, so it is flaky by nature (bot walls, 429s) and gates nothing; but funders move their
 # pages, so CI runs it weekly to catch an opportunity whose link has rotted.
 linkcheck = { cmd = 'lychee --no-ignore --accept "100..=299, 429" --remap "https://uniexeterrse\.github\.io/funding-map file://$PIXI_PROJECT_ROOT/src/output" --exclude-loopback --max-redirects 10 -v src/output', description = "Check all links in the rendered site via lychee, including external." }
+opportunities = { cmd = "python bin/opportunities.py", description = "Validate every opportunity and write opportunities.json into the built site (src/output/, or $PARASITE_OUTPUT_DIR): the step after a build that is not para.site's own hook" }
 check = { cmd = "python bin/opportunities.py --check", description = "Validate every opportunity's front matter against src/schema.yml, without rendering" }
 add-field = { cmd = "python bin/add-field.py", description = "Add a new front-matter field to every opportunity: add-field <name> [default]" }
 new = { cmd = "python bin/new.py", description = "Start a new opportunity from the schema: new <file-stem>" }
