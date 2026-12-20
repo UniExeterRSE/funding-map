@@ -49,5 +49,6 @@ text = "Add one"
 [[nav]]
 href = "https://github.com/UniExeterRSE/funding-map"
 text = "GitHub"
+icon = "github"
 
 [search]
