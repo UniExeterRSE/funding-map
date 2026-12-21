@@ -52,3 +52,7 @@ text = "GitHub"
 icon = "github"
 
 [search]
+
+[images]
+# responsive images; AVIF needs libavif and aom in the pixi environment
+avif = true
