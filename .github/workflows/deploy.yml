@@ -32,7 +32,7 @@ jobs:
           path: ~/.cache/para
           key: para-${{ runner.os }}-${{ github.sha }}
           restore-keys: para-${{ runner.os }}-
-      # para (https://github.com/ickc/parasite-rs) into ~/.local/opt/para, where the pixi tasks call it
+      # para (https://github.com/ickc/parasite) into ~/.local/opt/para, where the pixi tasks call it
       - name: Install para
         run: pixi run para-install
       # The site runs its own Lua filter (src/filters/opportunity.lua), which para runs only in a trusted site.

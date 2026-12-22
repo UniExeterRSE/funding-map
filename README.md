@@ -24,5 +24,5 @@ pixi run linkcheck-internal  # offline; blocking in CI
 pixi run linkcheck           # external too; weekly in CI, gates nothing
 ```
 
-The site is built by [para](https://github.com/ickc/parasite-rs) (`src/parasite.toml`; Quarto, then the Python
+The site is built by [para](https://github.com/ickc/parasite) (`src/parasite.toml`; Quarto, then the Python
 para.site, until December 2026). It serves nothing yet: open `src/output/` with any static server.
